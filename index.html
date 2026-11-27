@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07090c">
+  <meta name="description" content="Carbon-ceramic brakes, forged wheels, titanium exhaust and live dyno tuning for the 911, built under the hex.">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Hexline Motorwerks | 911 builds, brakes, exhaust &amp; dyno tuning</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="preload" as="image" href="build/hero/lg/0001.jpg">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="#top">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <path d="M32 8 L52 20 L52 44 L32 56 L12 44 L12 20 Z" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"></path>
+        <path d="M23 32 H41" stroke="#f2c200" stroke-width="6" stroke-linecap="round"></path>
+      </svg>
+      <span class="display">Hexline</span>
+    </a>
+    <nav class="nav">
+      <button class="nav-link spec" type="button" data-jump="brakes">Brakes</button>
+      <button class="nav-link spec" type="button" data-jump="wheels">Wheels</button>
+      <button class="nav-link spec" type="button" data-jump="tune">Tune Lab</button>
+      <button class="nav-link spec" type="button" data-jump="packages">Packages</button>
+      <button class="btn slim spec" type="button" data-jump="book">Book your build</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="top" class="hero">
+      <div class="hero-sticky">
+        <canvas id="hero-canvas" aria-hidden="true"></canvas>
+        <div class="shade-floor"></div>
+        <div class="shade-top"></div>
+        <div id="hero-title" class="hero-title">
+          <p class="spec over">911 builds · Brakes · Exhaust · Dyno tuning</p>
+          <h1 class="display over">Stock never<br><em>stays stock.</em></h1>
+          <div class="hero-actions">
+            <button id="watch" class="btn spec" type="button">▶ Watch the build</button>
+            <span class="spec over pulse or">or scroll</span>
+          </div>
+        </div>
+        <div id="captions"></div>
+        <aside id="build-sheet" class="build-sheet" style="opacity:0">
+          <div class="sheet-head">
+            <span class="spec s10 faint">Build sheet</span>
+            <span class="spec s10 shark">992 · C2S</span>
+          </div>
+          <div class="sheet-rule"></div>
+          <dl class="sheet-list">
+            <div class="sheet-row">
+              <dt class="faint">Brakes</dt>
+              <dd><span class="dot" data-dot="brakes"></span><span data-val="brakes">Iron 350</span></dd>
+            </div>
+            <div class="sheet-row">
+              <dt class="faint">Wheels</dt>
+              <dd><span class="dot" data-dot="wheels"></span><span data-val="wheels">Factory 20/21</span></dd>
+            </div>
+            <div class="sheet-row">
+              <dt class="faint">Exhaust</dt>
+              <dd><span class="dot" data-dot="exhaust"></span><span data-val="exhaust">Factory steel</span></dd>
+            </div>
+            <div class="sheet-row">
+              <dt class="faint">Tune</dt>
+              <dd><span class="dot" data-dot="tune"></span><span data-val="tune">Factory</span></dd>
+            </div>
+          </dl>
+          <div class="sheet-power">
+            <span class="spec s10 faint">Power</span>
+            <span class="display num"><span id="sheet-hp">443</span> <span class="spec s10 faint">hp</span></span>
+          </div>
+        </aside>
+        <div id="chapter-bars" class="chapter-bars" style="opacity:0">
+          <div class="bar" data-a="0" data-b="8">
+            <p class="spec s10">Shop</p>
+            <div class="track"><div class="fill"></div></div>
+          </div>
+          <div class="bar" data-a="8" data-b="13">
+            <p class="spec s10">Build</p>
+            <div class="track"><div class="fill"></div></div>
+          </div>
+          <div class="bar" data-a="13" data-b="19">
+            <p class="spec s10">Prove</p>
+            <div class="track"><div class="fill"></div></div>
+          </div>
+          <button id="watch-mini" class="btn ghost spec s10" type="button" hidden>▶ Watch</button>
+        </div>
+        <div id="load-progress" class="load-progress spec s9" hidden>0%</div>
+        <div id="takeover" class="takeover spec s9" hidden>Touch or scroll to take over</div>
+      </div>
+    </section>
+
+    <section id="brakes" class="pad block first">
+      <div class="inner">
+        <p class="spec kicker">Brake Studio</p>
+        <div class="section-head">
+          <h2 class="display">Swap the <em>stoppers.</em></h2>
+          <p class="lede">Same hub, same camera. Tap a setup and only the rotor and caliper change, exactly as they'd bolt on.</p>
+        </div>
+        <div class="plate" id="brake-plate">
+          <img src="img/brake_stock.jpg" alt="" data-id="stock" style="opacity:0" width="1600" height="900">
+          <img src="img/brake_yellow.jpg" alt="Front hub with Ceramic · Yellow brakes" data-id="yellow" style="opacity:1" width="1600" height="900">
+          <img src="img/brake_black.jpg" alt="" data-id="black" style="opacity:0" width="1600" height="900">
+          <img src="img/brake_red.jpg" alt="" data-id="red" style="opacity:0" width="1600" height="900">
+          <div class="veil"></div>
+        </div>
+        <div class="choices" role="radiogroup" aria-label="Brake setup">
+          <button class="choice" type="button" role="radio" aria-checked="false" data-brake="stock">
+            <span class="swatch" style="background:#b01c1c"></span>
+            <span><strong>Factory iron</strong><span class="spec s9">350 mm · red</span></span>
+          </button>
+          <button class="choice" type="button" role="radio" aria-checked="true" data-brake="yellow">
+            <span class="swatch" style="background:#f2c200"></span>
+            <span><strong>Ceramic · Yellow</strong><span class="spec s9">420 mm · 10-piston</span></span>
+          </button>
+          <button class="choice" type="button" role="radio" aria-checked="false" data-brake="black">
+            <span class="swatch" style="background:#111"></span>
+            <span><strong>Ceramic · Black</strong><span class="spec s9">420 mm · 10-piston</span></span>
+          </button>
+          <button class="choice" type="button" role="radio" aria-checked="false" data-brake="red">
+            <span class="swatch" style="background:#d4161b"></span>
+            <span><strong>Ceramic · Red</strong><span class="spec s9">420 mm · 10-piston</span></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="wheels" class="pad block">
+      <div class="inner">
+        <p class="spec kicker">Wheel Studio</p>
+        <div class="section-head">
+          <h2 class="display">Pick your <em>finish.</em></h2>
+          <p class="lede">Forged 10-spoke, four finishes. The car never moves, only the wheels change.</p>
+        </div>
+        <div class="plate" id="wheel-plate">
+          <img src="img/wheel_black.jpg" alt="911 side profile on Gloss Black forged wheels" data-id="black" style="opacity:1" width="1600" height="900">
+          <img src="img/wheel_gunmetal.jpg" alt="" data-id="gunmetal" style="opacity:0" width="1600" height="900">
+          <img src="img/wheel_bronze.jpg" alt="" data-id="bronze" style="opacity:0" width="1600" height="900">
+          <img src="img/wheel_silver.jpg" alt="" data-id="silver" style="opacity:0" width="1600" height="900">
+          <div class="veil"></div>
+        </div>
+        <div class="choices" role="radiogroup" aria-label="Wheel finish">
+          <button class="choice" type="button" role="radio" aria-checked="true" data-wheel="black">
+            <span class="swatch" style="background:#0b0b0c"></span>
+            <span><strong>Gloss Black</strong><span class="spec s9">Forged · 20/21 in</span></span>
+          </button>
+          <button class="choice" type="button" role="radio" aria-checked="false" data-wheel="gunmetal">
+            <span class="swatch" style="background:#4a4f55"></span>
+            <span><strong>Gloss Gunmetal</strong><span class="spec s9">Forged · 20/21 in</span></span>
+          </button>
+          <button class="choice" type="button" role="radio" aria-checked="false" data-wheel="bronze">
+            <span class="swatch" style="background:#8a6a3d"></span>
+            <span><strong>Satin Bronze</strong><span class="spec s9">Forged · 20/21 in</span></span>
+          </button>
+          <button class="choice" type="button" role="radio" aria-checked="false" data-wheel="silver">
+            <span class="swatch" style="background:#d7dbe0"></span>
+            <span><strong>Polished Silver</strong><span class="spec s9">Forged · 20/21 in</span></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="tune" class="pad block">
+      <div class="inner">
+        <p class="spec kicker">Tune Lab</p>
+        <div class="section-head">
+          <h2 class="display">Pick a stage. <em>Watch the graph.</em></h2>
+          <p class="lede">Every map is built and proven on our dyno. Figures are typical for a 992 Carrera S on 93 octane (demo figures).</p>
+        </div>
+        <div class="tune">
+          <div class="panel">
+            <div class="panel-head">
+              <span class="spec s10 faint">Dyno sheet · crank</span>
+              <span class="legend spec s10">
+                <span>— Stock</span>
+                <span class="hp">— <span id="legend-stage">Stage 2</span> hp</span>
+                <span class="tq">— <span id="legend-tq">Stage 2</span> lb-ft</span>
+              </span>
+            </div>
+            <svg id="dyno" class="chart" viewBox="0 0 640 324" role="img" aria-label="Stage 2: 580 horsepower and 530 pound-feet versus 443 horsepower stock"></svg>
+            <p class="spec s9 chart-note">RPM ×1000 · values are demo figures, not a guarantee of results</p>
+          </div>
+          <div class="tune-side">
+            <div class="stages" role="radiogroup" aria-label="Tune stage">
+              <button class="stage" type="button" role="radio" data-stage="0" aria-checked="false"><span class="spec s10">Stock</span><span class="display num">443 <span class="spec s10 unit">hp</span></span></button>
+              <button class="stage" type="button" role="radio" data-stage="1" aria-checked="false"><span class="spec s10">Stage 1</span><span class="display num">520 <span class="spec s10 unit">hp</span></span></button>
+              <button class="stage" type="button" role="radio" data-stage="2" aria-checked="true"><span class="spec s10">Stage 2</span><span class="display num">580 <span class="spec s10 unit">hp</span></span></button>
+              <button class="stage" type="button" role="radio" data-stage="3" aria-checked="false"><span class="spec s10">Stage 3</span><span class="display num">700 <span class="spec s10 unit">hp</span></span></button>
+            </div>
+            <div class="panel">
+              <div class="stats">
+                <div>
+                  <p class="display num gain" id="stat-gain">+137</p>
+                  <p class="spec s9">hp gain</p>
+                </div>
+                <div>
+                  <p class="display num" id="stat-tq">530</p>
+                  <p class="spec s9">lb-ft</p>
+                </div>
+                <div>
+                  <p class="display num"><span id="stat-sixty">2.8</span> <span class="spec s10 unit">sec</span></p>
+                  <p class="spec s9">0–60</p>
+                </div>
+              </div>
+              <p class="includes"><strong>Includes:</strong> <span id="stat-parts">Flash + downpipes + titanium exhaust + intake</span></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="packages" class="pad block">
+      <div class="inner">
+        <p class="spec kicker">Packages</p>
+        <div class="section-head">
+          <h2 class="display">Build it <em>your way.</em></h2>
+          <p class="lede">Pick one upgrade or the full night-shift build. Every job ends on the dyno.</p>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <p class="spec s10 volt">Stop</p>
+            <h3 class="display">Carbon-ceramic conversion</h3>
+            <p>420 mm front rotors, 10-piston monoblock calipers, lines and fluid, bedded in on our road loop.</p>
+            <p class="spec price">from $14,900</p>
+          </article>
+          <article class="card">
+            <p class="spec s10 volt">Stance</p>
+            <h3 class="display">Forged wheels</h3>
+            <p>Lightweight forged 20/21 in, four finishes, mounted, balanced and torqued by hand.</p>
+            <p class="spec price">from $6,800</p>
+          </article>
+          <article class="card">
+            <p class="spec s10 volt">Sound</p>
+            <h3 class="display">Titanium exhaust</h3>
+            <p>TIG-welded titanium cat-back with heat-blued tips. Valved, so it's quiet when you want it.</p>
+            <p class="spec price">from $5,900</p>
+          </article>
+          <article class="card">
+            <p class="spec s10 volt">Power</p>
+            <h3 class="display">Dyno tuning</h3>
+            <p>Stage 1 to 3 maps, built live on our dyno with before and after sheets you keep.</p>
+            <p class="spec price">from $1,495</p>
+          </article>
+        </div>
+        <p class="spec s9 fine">Demo pricing for illustration</p>
+      </div>
+    </section>
+
+    <section id="book" class="pad block">
+      <div class="book">
+        <div>
+          <p class="spec kicker">Book your build</p>
+          <h2 class="display">Your build, <em>on the sheet.</em></h2>
+          <dl class="summary">
+            <div><dt>Brakes</dt><dd id="book-brakes">Carbon ceramic · Yellow</dd></div>
+            <div><dt>Wheels</dt><dd id="book-wheels">Forged · Gloss Black</dd></div>
+            <div><dt>Tune</dt><dd id="book-tune">Stage 2 · 580 hp</dd></div>
+          </dl>
+          <p class="hint">Change any pick in the studios above and it updates here.</p>
+        </div>
+        <form class="sheet" id="book-form">
+          <label class="field">Name
+            <input required name="name" autocomplete="name" maxlength="80">
+          </label>
+          <label class="field">Phone
+            <input required type="tel" name="phone" autocomplete="tel" inputmode="tel" maxlength="20">
+          </label>
+          <label class="field">Car
+            <input name="car" placeholder="e.g. 2022 911 Carrera S" maxlength="80">
+          </label>
+          <button class="btn spec s12" type="submit">Send my build sheet</button>
+          <p class="spec s9 form-note">Demo form · nothing is sent or stored</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer pad">
+    <div class="inner">
+      <span class="display">Hexline Motorwerks</span>
+      <span class="spec s10">Concept demo by Jetspot · fictional brand · not affiliated with Porsche or BMW</span>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
